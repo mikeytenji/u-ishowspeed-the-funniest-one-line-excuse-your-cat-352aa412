@@ -36,6 +36,15 @@ to catch it. You chose to film.", lost because its object stays an
 unnamed "it" (weaker concrete detail) and its single twist is gentler
 than the snow globe's double twist plus final beat.
 
+The rhythm matters as much as the wording. The line runs setup,
+experiment, verdict in three shrinking beats: a long first sentence
+that names the globe and the motive, a flat two-word result ("They
+didn't."), then the one-word judgement "Cowards." Each full stop is a
+pause that lets the next beat land harder, and because the final word
+needs no setup, the whole excuse stays quotable in a head-to-head
+pairwise read where a single-sentence line gets only one chance to
+land its twist.
+
 ## How main.py works
 
 `main.py` holds the winning line as a constant and validates the raw

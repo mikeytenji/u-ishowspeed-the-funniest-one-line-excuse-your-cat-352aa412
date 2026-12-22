@@ -44,6 +44,17 @@ the snow globe's double twist plus final one-word verdict. Against the
 same criteria, the snow globe is funnier, more specific, and more
 quotable, so the runner-up stays on the bench.
 
+The three-sentence rhythm is doing real work in a pairwise comparison.
+A single-sentence excuse has to land its whole twist in one breath, so
+the judge either gets it instantly or moves on; this line instead runs
+setup, experiment, verdict. The first sentence names the object and the
+motive, the second reports the result in two flat words, and the third
+is a one-word judgement that reframes the silence as a failure by the
+tiny people rather than a mishap by the cat. Each full stop is a small
+pause that makes the next beat land harder, and the shrinking sentence
+lengths (long, short, one word) give the line a quotable cadence that a
+single clause of the same length cannot match head-to-head.
+
 The program is deliberately tiny: it validates the raw entry against the
 1-280 character gate plus stricter pins that lock in the winning wording,
 then writes entry.txt with exactly the line and no trailing newline. The
@@ -91,6 +102,8 @@ def validate_entry(entry):
         raise ValueError("entry must not start or end with whitespace")
     if "  " in entry:
         raise ValueError("entry must use single spaces only")
+    if chr(9) in entry:
+        raise ValueError("entry must not contain tab characters; use single spaces")
     for ch in entry:
         code = ord(ch)
         if code < 32 or code == 127:
@@ -105,6 +118,13 @@ def validate_entry(entry):
             raise ValueError("entry must be plain printable ASCII")
     if entry.count(".") != 3 or not entry.endswith("Cowards."):
         raise ValueError("entry must have exactly three full stops and end on Cowards.")
+    beats = entry.split(". ")
+    if len(beats) != 3:
+        raise ValueError("entry must keep its three beats: setup, experiment, verdict")
+    if len(beats[1].split(" ")) != 2:
+        raise ValueError("the middle beat must stay a flat two-word result")
+    if beats[2] != "Cowards.":
+        raise ValueError("the final beat must be the one-word verdict Cowards.")
     if entry.count(":") != 1:
         raise ValueError("entry must contain exactly one colon")
     if "!" in entry or "?" in entry:
